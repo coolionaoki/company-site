@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>相続のことなら ひとつの窓口で | 〇〇相続サポート</title>
+  <meta name="description" content="大切な方を亡くされたご家族のために。相続相談、遺産分割、相続税対策、相続不動産の売却・活用、遺品整理・特殊清掃まで、ひとつの窓口でサポートします。初回相談無料。">
+  <style>
+    :root {
+      --c-bg: #fdfcf9;
+      --c-bg-alt: #f4f1ea;
+      --c-text: #2b2b2b;
+      --c-muted: #6b6760;
+      --c-primary: #2f4a43;
+      --c-primary-dark: #1f332e;
+      --c-accent: #b08a4f;
+      --c-border: #e3ddd1;
+      --radius: 10px;
+      --max-w: 1080px;
+      --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+      --sans: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--c-text); background: var(--c-bg); line-height: 1.9; letter-spacing: .02em; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.5; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 20; background: rgba(253,252,249,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--c-border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .logo { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--c-primary); line-height: 1.3; }
+    .logo small { display: block; font-family: var(--sans); font-size: .68rem; color: var(--c-muted); font-weight: 400; letter-spacing: .08em; }
+    .nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
+    .nav-links a { font-size: .9rem; color: var(--c-muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--c-primary); }
+    .nav-tel { text-align: right; line-height: 1.3; }
+    .nav-tel a { font-family: var(--serif); font-size: 1.35rem; color: var(--c-primary); font-weight: 600; }
+    .nav-tel small { display: block; font-size: .7rem; color: var(--c-muted); }
+    .menu-btn { display: none; background: none; border: 0; font-size: 1.5rem; cursor: pointer; color: var(--c-primary); }
+
+    /* Notice bar */
+    .notice-bar { background: var(--c-bg-alt); border-bottom: 1px solid var(--c-border); font-size: .88rem; }
+    .notice-inner { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+    .notice-label { flex-shrink: 0; font-size: .72rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--c-primary); color: #fff; }
+    .notice-text { flex: 1; color: var(--c-primary-dark); }
+    .notice-text a { text-decoration: underline; }
+    .notice-close { flex-shrink: 0; background: none; border: 0; cursor: pointer; font-size: 1rem; color: var(--c-muted); padding: 4px; }
+
+    /* Buttons */
+    .btn { display: inline-block; padding: 15px 34px; border-radius: 999px; font-weight: 600; transition: opacity .2s, transform .2s; text-align: center; }
+    .btn:hover { opacity: .9; transform: translateY(-1px); }
+    .btn-primary { background: var(--c-primary); color: #fff; border: 0; cursor: pointer; font-size: 1rem; font-family: inherit; }
+    .btn-accent { background: var(--c-accent); color: #fff; }
+    .btn-outline { border: 1px solid #fff; color: #fff; }
+
+    /* Hero */
+    .hero {
+      background:
+        linear-gradient(rgba(31,51,46,.82), rgba(31,51,46,.88)),
+        radial-gradient(circle at 80% 20%, #6d8a80, #2f4a43);
+      color: #fff; padding: 120px 0 110px;
+    }
+    .hero-eyebrow { font-size: .9rem; letter-spacing: .2em; color: #e6d3b1; margin-bottom: 20px; }
+    .hero h1 { font-size: clamp(1.9rem, 4.6vw, 3rem); margin-bottom: 24px; }
+    .hero p { font-size: 1.05rem; opacity: .92; max-width: 620px; margin-bottom: 40px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-points { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 48px; list-style: none; }
+    .hero-points li { border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 18px; font-size: .85rem; }
+
+    /* Sections */
+    section { padding: 100px 0; }
+    section.alt { background: var(--c-bg-alt); }
+    .section-title { text-align: center; margin-bottom: 56px; }
+    .section-title small { color: var(--c-accent); font-weight: 600; letter-spacing: .2em; font-size: .78rem; }
+    .section-title h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin-top: 6px; }
+    .section-title p { color: var(--c-muted); margin-top: 14px; }
+
+    /* Worries */
+    .worries { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 24px; max-width: 860px; margin: 0 auto; list-style: none; }
+    .worries li { background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius); padding: 18px 22px 18px 52px; position: relative; }
+    .worries li::before { content: "✓"; position: absolute; left: 20px; top: 18px; color: var(--c-accent); font-weight: 700; }
+    .worries-answer { text-align: center; margin-top: 48px; font-family: var(--serif); font-size: 1.3rem; color: var(--c-primary); }
+
+    /* Services */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius); padding: 34px 30px; }
+    .card-num { font-family: var(--serif); color: var(--c-accent); font-size: .9rem; letter-spacing: .1em; }
+    .card h3 { font-size: 1.2rem; margin: 6px 0 12px; color: var(--c-primary); }
+    .card p { color: var(--c-muted); font-size: .93rem; }
+    .card ul { margin-top: 14px; padding-left: 1.2em; font-size: .88rem; color: var(--c-muted); }
+    .card.cta-card { background: var(--c-primary); color: #fff; border: 0; display: flex; flex-direction: column; justify-content: center; }
+    .card.cta-card h3 { color: #fff; }
+    .card.cta-card p { color: rgba(255,255,255,.85); margin-bottom: 20px; }
+
+    /* Reasons */
+    .reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+    .reason { text-align: center; }
+    .reason-num { font-family: var(--serif); font-size: 2.4rem; color: var(--c-accent); line-height: 1; }
+    .reason h3 { font-size: 1.15rem; margin: 14px 0 10px; color: var(--c-primary); }
+    .reason p { color: var(--c-muted); font-size: .93rem; text-align: left; }
+
+    /* Flow */
+    .flow { list-style: none; max-width: 760px; margin: 0 auto; counter-reset: step; }
+    .flow li { position: relative; padding: 0 0 36px 76px; counter-increment: step; }
+    .flow li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 48px; height: 48px; border-radius: 50%;
+      background: var(--c-primary); color: #fff; display: grid; place-items: center; font-family: var(--serif); font-size: 1.1rem;
+    }
+    .flow li:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 52px; bottom: 4px; width: 2px; background: var(--c-border); }
+    .flow h3 { font-size: 1.1rem; color: var(--c-primary); }
+    .flow p { color: var(--c-muted); font-size: .93rem; }
+
+    /* Price */
+    .price-table { width: 100%; max-width: 820px; margin: 0 auto; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; }
+    .price-table th, .price-table td { padding: 18px 22px; border-bottom: 1px solid var(--c-border); text-align: left; }
+    .price-table thead th { background: var(--c-primary); color: #fff; font-weight: 600; }
+    .price-table td:last-child { white-space: nowrap; font-weight: 600; color: var(--c-primary); }
+    .price-note { max-width: 820px; margin: 16px auto 0; font-size: .82rem; color: var(--c-muted); }
+    .free { color: var(--c-accent) !important; }
+
+    /* Voices */
+    .voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .voice { background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius); padding: 30px; }
+    .voice p { font-size: .93rem; }
+    .voice footer { margin-top: 16px; font-size: .82rem; color: var(--c-muted); }
+    .sample-note { text-align: center; font-size: .78rem; color: var(--c-muted); margin-top: 20px; }
+
+    /* FAQ */
+    .faq { max-width: 820px; margin: 0 auto; }
+    .faq details { background: #fff; border: 1px solid var(--c-border); border-radius: var(--radius); margin-bottom: 12px; }
+    .faq summary { cursor: pointer; padding: 20px 52px 20px 24px; font-weight: 600; list-style: none; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::before { content: "Q."; color: var(--c-accent); font-family: var(--serif); margin-right: 10px; }
+    .faq summary::after { content: "+"; position: absolute; right: 24px; top: 18px; font-size: 1.3rem; color: var(--c-muted); }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { padding: 0 24px 22px; color: var(--c-muted); font-size: .93rem; }
+
+    /* News */
+    .news-list { list-style: none; max-width: 820px; margin: 0 auto; }
+    .news-list li { display: flex; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--c-border); }
+    .news-list time { color: var(--c-muted); font-size: .9rem; white-space: nowrap; min-width: 96px; }
+    .tag { font-size: .72rem; padding: 2px 10px; border-radius: 999px; background: var(--c-bg-alt); color: var(--c-primary); height: fit-content; white-space: nowrap; border: 1px solid var(--c-border); }
+
+    /* Company */
+    .info-table { width: 100%; max-width: 820px; margin: 0 auto; border-collapse: collapse; background: #fff; }
+    .info-table th, .info-table td { padding: 18px 22px; border-bottom: 1px solid var(--c-border); text-align: left; }
+    .info-table th { width: 28%; color: var(--c-muted); font-weight: 600; }
+
+    /* Contact */
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; }
+    .tel-box { background: var(--c-primary); color: #fff; border-radius: var(--radius); padding: 36px 30px; text-align: center; }
+    .tel-box h3 { font-size: 1.1rem; }
+    .tel-box a { display: block; font-family: var(--serif); font-size: 2rem; margin: 10px 0 4px; }
+    .tel-box small { opacity: .8; }
+    .tel-box p { font-size: .88rem; margin-top: 18px; opacity: .85; text-align: left; }
+    form { display: grid; gap: 20px; }
+    label { font-weight: 600; font-size: .93rem; display: block; margin-bottom: 6px; }
+    .req { color: #a33a2c; font-size: .75rem; margin-left: 6px; }
+    input, textarea, select { width: 100%; padding: 12px 14px; border: 1px solid var(--c-border); border-radius: 8px; font: inherit; background: #fff; }
+    input:focus, textarea:focus, select:focus { outline: 2px solid var(--c-primary); outline-offset: 1px; border-color: transparent; }
+    textarea { min-height: 150px; resize: vertical; }
+    .checks { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .checks label { font-weight: 400; display: flex; align-items: center; gap: 6px; margin: 0; }
+    .checks input { width: auto; }
+    .form-msg { color: var(--c-primary); font-weight: 600; display: none; }
+
+    /* CTA band */
+    .cta-band { background: var(--c-primary-dark); color: #fff; text-align: center; padding: 72px 0; }
+    .cta-band h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); margin-bottom: 12px; }
+    .cta-band p { opacity: .85; margin-bottom: 28px; }
+
+    /* Footer */
+    .site-footer { background: #1a1a1a; color: #a8a39a; padding: 48px 0 32px; font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .site-footer .logo { color: #fff; }
+    .footer-note { margin-top: 28px; padding-top: 20px; border-top: 1px solid #333; font-size: .78rem; }
+
+    /* Mobile fixed CTA */
+    .mobile-cta { display: none; }
+
+    @media (max-width: 900px) {
+      .nav-tel { display: none; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--c-bg); border-bottom: 1px solid var(--c-border); }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a { display: block; padding: 14px 24px; }
+      .cards, .reasons, .voices, .worries, .contact-wrap { grid-template-columns: 1fr; }
+      section { padding: 72px 0; }
+      .news-list li { flex-wrap: wrap; gap: 6px 14px; }
+      .info-table th, .info-table td { display: block; width: 100%; }
+      .info-table th { padding-bottom: 0; border-bottom: 0; }
+      .price-table td:last-child { white-space: normal; }
+      body { padding-bottom: 64px; }
+      .mobile-cta { display: grid; grid-template-columns: 1fr 1fr; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; }
+      .mobile-cta a { padding: 18px 8px; text-align: center; color: #fff; font-weight: 600; font-size: .95rem; }
+      .mobile-cta a:first-child { background: var(--c-accent); }
+      .mobile-cta a:last-child { background: var(--c-primary); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">〇〇相続サポート<small>相続・遺品整理のワンストップ窓口</small></a>
+      <ul class="nav-links">
+        <li><a href="#services">サービス</a></li>
+        <li><a href="#reasons">選ばれる理由</a></li>
+        <li><a href="#flow">ご相談の流れ</a></li>
+        <li><a href="#price">料金</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+      <div class="nav-tel">
+        <a href="tel:0120000000">0120-000-000</a>
+        <small>受付 9:00〜18:00（土日祝も対応）</small>
+      </div>
+      <button class="menu-btn" aria-label="メニューを開く" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div class="notice-bar" id="notice-bar" role="region" aria-label="お知らせ">
+    <div class="container notice-inner">
+      <span class="notice-label">お知らせ</span>
+      <p class="notice-text">年末年始も電話相談を受け付けています（12/31〜1/3は10:00〜16:00）。<a href="#news">詳しくはこちら</a></p>
+      <button class="notice-close" id="notice-close" aria-label="お知らせを閉じる">✕</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="hero-eyebrow">大切な方を見送られたご家族へ</p>
+        <h1>悲しみの中で向き合う相続を、<br>私たちが最後まで支えます。</h1>
+        <p>相続のご相談、遺産の分け方、相続税、ご実家の不動産、お部屋の整理や特殊清掃まで。何から始めればよいか分からない方も、まずはお話をお聞かせください。</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-accent">無料で相談する</a>
+          <a href="tel:0120000000" class="btn btn-outline">電話で相談 0120-000-000</a>
+        </div>
+        <ul class="hero-points">
+          <li>初回相談無料</li>
+          <li>ご自宅・オンライン相談可</li>
+          <li>税理士・司法書士・弁護士と連携</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="worries">
+      <div class="container">
+        <div class="section-title"><small>WORRIES</small><h2>このようなことで、お困りではありませんか</h2></div>
+        <ul class="worries">
+          <li>何から手をつければいいのか分からない</li>
+          <li>手続きの期限があると聞いて焦っている</li>
+          <li>家族で揉めずに遺産を分けたい</li>
+          <li>相続税がかかるのか、いくらになるのか不安</li>
+          <li>誰も住まなくなった実家をどうするか決められない</li>
+          <li>遠方に住んでいて、部屋の片付けに行けない</li>
+          <li>孤独死の現場で、どこに頼めばいいか分からない</li>
+          <li>いくつもの業者に連絡する余裕がない</li>
+        </ul>
+        <p class="worries-answer">そのすべてを、ひとつの窓口でお引き受けします。</p>
+      </div>
+    </section>
+
+    <section id="services" class="alt">
+      <div class="container">
+        <div class="section-title"><small>SERVICES</small><h2>サービス内容</h2><p>相続に関わるすべてを、専門家チームがまとめて対応します。</p></div>
+        <div class="cards">
+          <div class="card">
+            <span class="card-num">01</span>
+            <h3>相続相談</h3>
+            <p>まずは現状を整理し、必要な手続きと期限を分かりやすくご案内します。</p>
+            <ul><li>相続人・相続財産の調査</li><li>戸籍収集・各種名義変更</li><li>相続放棄・限定承認のご相談</li></ul>
+          </div>
+          <div class="card">
+            <span class="card-num">02</span>
+            <h3>遺産分割サポート</h3>
+            <p>ご家族の想いを大切にしながら、公平で納得できる分け方を一緒に考えます。</p>
+            <ul><li>財産目録の作成</li><li>遺産分割協議書の作成</li><li>遺言書の確認・執行サポート</li></ul>
+          </div>
+          <div class="card">
+            <span class="card-num">03</span>
+            <h3>相続税対策・申告</h3>
+            <p>提携税理士が、税額の試算から申告まで正確に対応します。</p>
+            <ul><li>相続税の無料簡易試算</li><li>各種特例・控除の適用検討</li><li>生前の相続税対策のご相談</li></ul>
+          </div>
+          <div class="card">
+            <span class="card-num">04</span>
+            <h3>相続不動産</h3>
+            <p>ご実家や土地の売却・賃貸・管理まで、最適な活用方法をご提案します。</p>
+            <ul><li>相続登記（義務化に対応）</li><li>無料査定・売却サポート</li><li>空き家の管理・活用</li></ul>
+          </div>
+          <div class="card">
+            <span class="card-num">05</span>
+            <h3>遺品整理・特殊清掃</h3>
+            <p>故人様のお品物を丁寧に扱い、お部屋を元の状態へ整えます。</p>
+            <ul><li>遺品の仕分け・形見分け</li><li>消臭・除菌などの特殊清掃</li><li>立ち会い不要のご依頼も可</li></ul>
+          </div>
+          <div class="card cta-card">
+            <h3>どれを頼めばいいか<br>分からない方へ</h3>
+            <p>お話を伺い、必要なことだけをご提案します。ご相談だけでも大丈夫です。</p>
+            <a href="#contact" class="btn btn-accent">無料相談はこちら</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reasons">
+      <div class="container">
+        <div class="section-title"><small>REASONS</small><h2>選ばれる3つの理由</h2></div>
+        <div class="reasons">
+          <div class="reason">
+            <div class="reason-num">01</div>
+            <h3>窓口はひとつだけ</h3>
+            <p>専任の担当者が最初から最後まで寄り添います。税理士・司法書士・不動産会社・清掃業者へ個別に連絡する必要はありません。</p>
+          </div>
+          <div class="reason">
+            <div class="reason-num">02</div>
+            <h3>各分野の専門家と連携</h3>
+            <p>税務・登記・法律の手続きは、提携する税理士・司法書士・弁護士がそれぞれの専門分野で担当します。</p>
+          </div>
+          <div class="reason">
+            <div class="reason-num">03</div>
+            <h3>明確な料金とお見積り</h3>
+            <p>ご依頼の前に必ずお見積りをお出しします。ご納得いただけない限り、費用は一切発生しません。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow" class="alt">
+      <div class="container">
+        <div class="section-title"><small>FLOW</small><h2>ご相談の流れ</h2></div>
+        <ol class="flow">
+          <li><h3>お問い合わせ</h3><p>お電話またはフォームからご連絡ください。ご都合のよい日時とご相談方法（来所・ご自宅訪問・オンライン）を決めます。</p></li>
+          <li><h3>無料相談</h3><p>現在の状況やお悩みをお聞きし、必要な手続きと期限、進め方を整理してお伝えします。</p></li>
+          <li><h3>お見積り・ご提案</h3><p>ご希望のサポート内容に合わせて、費用とスケジュールをご提示します。</p></li>
+          <li><h3>ご依頼・手続き開始</h3><p>専任の担当者が各専門家と連携し、手続きを進めます。進み具合は随時ご報告します。</p></li>
+          <li><h3>完了・アフターフォロー</h3><p>手続き完了後も、不動産の管理や二次相続のご相談などを継続してお受けします。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="price">
+      <div class="container">
+        <div class="section-title"><small>PRICE</small><h2>料金の目安</h2></div>
+        <table class="price-table">
+          <thead><tr><th>サービス</th><th>料金（税込）</th></tr></thead>
+          <tbody>
+            <tr><td>初回相談（60分）</td><td class="free">無料</td></tr>
+            <tr><td>相続手続きサポート（戸籍収集・財産調査・名義変更）</td><td>〇〇万円〜</td></tr>
+            <tr><td>遺産分割協議書の作成</td><td>〇〇万円〜</td></tr>
+            <tr><td>相続税の簡易試算</td><td class="free">無料</td></tr>
+            <tr><td>相続税申告（提携税理士）</td><td>〇〇万円〜</td></tr>
+            <tr><td>相続不動産の査定</td><td class="free">無料</td></tr>
+            <tr><td>遺品整理（1K〜）</td><td>〇〇万円〜</td></tr>
+            <tr><td>特殊清掃</td><td>現地確認後にお見積り</td></tr>
+          </tbody>
+        </table>
+        <p class="price-note">※ 金額は目安です。財産の内容やお部屋の状況によって変わるため、必ず事前にお見積りをお出しします。</p>
+      </div>
+    </section>
+
+    <section id="voices" class="alt">
+      <div class="container">
+        <div class="section-title"><small>VOICES</small><h2>ご利用いただいた方の声</h2></div>
+        <div class="voices">
+          <article class="voice">
+            <p>父が亡くなり、何をすればいいのか全く分からない状態でした。期限のある手続きから順番に教えていただき、気持ちが落ち着きました。</p>
+            <footer>50代 女性 ／ 相続手続きサポート</footer>
+          </article>
+          <article class="voice">
+            <p>兄弟で意見が分かれていましたが、第三者として間に入っていただき、全員が納得できる形で遺産分割を終えられました。</p>
+            <footer>60代 男性 ／ 遺産分割サポート</footer>
+          </article>
+          <article class="voice">
+            <p>遠方に住んでいて実家の片付けに行けず困っていました。遺品整理から売却まで任せられて、本当に助かりました。</p>
+            <footer>40代 男性 ／ 遺品整理・不動産売却</footer>
+          </article>
+        </div>
+        <p class="sample-note">※ 掲載例です。公開前に実際のお客様の声（掲載許可を得たもの）に差し替えてください。</p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-title"><small>FAQ</small><h2>よくあるご質問</h2></div>
+        <div class="faq">
+          <details><summary>相談だけでも大丈夫ですか？</summary><p>はい、もちろんです。初回のご相談は無料で、ご相談後に無理にご依頼をおすすめすることはありません。</p></details>
+          <details><summary>相続の手続きにはどんな期限がありますか？</summary><p>主なものとして、相続放棄は相続の開始を知ってから3か月以内、準確定申告は4か月以内、相続税の申告・納付は10か月以内が期限です。また、相続登記は取得を知ってから3年以内の申請が義務となっています。早めのご相談をおすすめします。</p></details>
+          <details><summary>相続税がかかるかどうか分かりません。</summary><p>財産の総額が基礎控除額（3,000万円＋600万円×法定相続人の数）を超えるかどうかが目安です。無料の簡易試算で確認できますので、お気軽にご相談ください。</p></details>
+          <details><summary>遠方に住んでいても依頼できますか？</summary><p>はい。オンラインでのご相談に対応しており、遺品整理や特殊清掃は立ち会いなしでもお受けしています。作業の様子は写真でご報告します。</p></details>
+          <details><summary>特殊清掃は近所に知られずにお願いできますか？</summary><p>社名の入っていない車両で伺うなど、近隣の方へ配慮して作業します。ご希望があればご相談時にお伝えください。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="alt">
+      <div class="container">
+        <div class="section-title"><small>NEWS</small><h2>お知らせ</h2></div>
+        <ul class="news-list">
+          <li><time datetime="2026-12-01">2026.12.01</time><span class="tag">お知らせ</span><a href="#">年末年始の営業・電話相談についてのご案内</a></li>
+          <li><time datetime="2026-10-15">2026.10.15</time><span class="tag">セミナー</span><a href="#">「はじめての相続」無料セミナーを開催します</a></li>
+          <li><time datetime="2026-04-01">2026.04.01</time><span class="tag">サービス</span><a href="#">オンライン相談の受付を始めました</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="company">
+      <div class="container">
+        <div class="section-title"><small>COMPANY</small><h2>会社概要</h2></div>
+        <table class="info-table">
+          <tr><th>会社名</th><td>株式会社〇〇</td></tr>
+          <tr><th>サービス名</th><td>〇〇相続サポート</td></tr>
+          <tr><th>代表者</th><td>代表取締役 〇〇 〇〇</td></tr>
+          <tr><th>所在地</th><td>〒000-0000 東京都〇〇区〇〇 0-0-0</td></tr>
+          <tr><th>電話番号</th><td>0120-000-000（受付 9:00〜18:00）</td></tr>
+          <tr><th>事業内容</th><td>相続手続きサポート / 遺産分割サポート / 相続不動産の売買・管理 / 遺品整理・特殊清掃</td></tr>
+          <tr><th>提携専門家</th><td>税理士 / 司法書士 / 弁護士 / 宅地建物取引業者</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h2>おひとりで抱え込まず、まずはご相談ください。</h2>
+        <p>初回相談は無料です。ご相談内容は秘密として厳重に守ります。</p>
+        <a href="#contact" class="btn btn-accent">無料相談を申し込む</a>
+      </div>
+    </section>
+
+    <section id="contact" class="alt">
+      <div class="container">
+        <div class="section-title"><small>CONTACT</small><h2>無料相談のお申し込み</h2></div>
+        <div class="contact-wrap">
+          <div class="tel-box">
+            <h3>お急ぎの方はお電話で</h3>
+            <a href="tel:0120000000">0120-000-000</a>
+            <small>受付 9:00〜18:00（土日祝も対応）</small>
+            <p>「ホームページを見た」とお伝えいただくとスムーズです。お話しできる範囲で構いません。</p>
+          </div>
+          <form id="contact-form">
+            <div><label for="name">お名前<span class="req">必須</span></label><input id="name" name="name" autocomplete="name" required></div>
+            <div><label for="tel">お電話番号<span class="req">必須</span></label><input id="tel" name="tel" type="tel" autocomplete="tel" required></div>
+            <div><label for="email">メールアドレス</label><input id="email" name="email" type="email" autocomplete="email"></div>
+            <div>
+              <label>ご相談内容（複数選択可）</label>
+              <div class="checks">
+                <label><input type="checkbox" name="topic" value="相続相談">相続相談</label>
+                <label><input type="checkbox" name="topic" value="遺産分割">遺産分割</label>
+                <label><input type="checkbox" name="topic" value="相続税">相続税</label>
+                <label><input type="checkbox" name="topic" value="相続不動産">相続不動産</label>
+                <label><input type="checkbox" name="topic" value="遺品整理・特殊清掃">遺品整理・特殊清掃</label>
+                <label><input type="checkbox" name="topic" value="その他">その他</label>
+              </div>
+            </div>
+            <div>
+              <label for="method">ご希望の相談方法</label>
+              <select id="method" name="method">
+                <option>どちらでもよい</option>
+                <option>来所</option>
+                <option>ご自宅訪問</option>
+                <option>オンライン</option>
+                <option>電話</option>
+              </select>
+            </div>
+            <div><label for="message">ご相談内容の詳細</label><textarea id="message" name="message" placeholder="分かる範囲でご記入ください。"></textarea></div>
+            <div><button type="submit" class="btn btn-primary">この内容で申し込む</button></div>
+            <p class="form-msg" id="form-msg">お申し込みありがとうございます。担当者より1営業日以内にご連絡いたします。</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><span class="logo">〇〇相続サポート</span><br>〒000-0000 東京都〇〇区〇〇 0-0-0<br>TEL 0120-000-000</div>
+        <div>運営：株式会社〇〇</div>
+      </div>
+      <p class="footer-note">※ 税務申告は提携の税理士が、登記手続きは提携の司法書士が、法律相談・紛争の対応は提携の弁護士が担当します。<br>&copy; <span id="year"></span> 〇〇相続サポート</p>
+    </div>
+  </footer>
+
+  <nav class="mobile-cta" aria-label="お問い合わせ">
+    <a href="tel:0120000000">📞 電話で相談</a>
+    <a href="#contact">✉ 無料相談フォーム</a>
+  </nav>
+
+  <script>
+    const btn = document.querySelector('.menu-btn');
+    const links = document.querySelector('.nav-links');
+    btn.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }));
+
+    document.getElementById('notice-close').addEventListener('click', () => {
+      document.getElementById('notice-bar').remove();
+    });
+
+    // フォーム送信（デモ用：実際の送信先は未設定）
+    document.getElementById('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      e.target.reset();
+      document.getElementById('form-msg').style.display = 'block';
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
