@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { loadMemos, saveMemos } from './memoStorage'
 
 const dateTimeFormat = new Intl.DateTimeFormat('ja-JP', {
   dateStyle: 'medium',
@@ -20,11 +21,17 @@ const categoryLabel = (id) =>
 function App() {
   const [text, setText] = useState('')
   const [category, setCategory] = useState(CATEGORIES[0].id)
-  const [memos, setMemos] = useState([])
+  // 初回表示時にローカルストレージから読み込む（遅延初期化なので一度だけ実行される）
+  const [memos, setMemos] = useState(loadMemos)
   const [filter, setFilter] = useState(ALL)
   const [editingId, setEditingId] = useState(null)
   const [editText, setEditText] = useState('')
   const [editCategory, setEditCategory] = useState(CATEGORIES[0].id)
+
+  // 追加・編集・削除でメモが変わるたびにローカルストレージへ保存する
+  useEffect(() => {
+    saveMemos(memos)
+  }, [memos])
 
   const trimmed = text.trim()
   const editTrimmed = editText.trim()
